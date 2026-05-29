@@ -4618,19 +4618,9 @@ async def streaming_chat_response_handler(response, ctx):
                             event_emitter,
                         )
 
-                        # Extract citation sources from tool results
-                        if (
-                            citations_enabled
-                            and tool_function_name
-                            in [
-                                'search_web',
-                                'fetch_url',
-                                'view_file',
-                                'view_knowledge_file',
-                                'query_knowledge_files',
-                            ]
-                            and tool_result
-                        ):
+                        # Allow generic tools (including MCP tools) to participate
+                        # in citation generation using the existing fallback logic.
+                        if citations_enabled and tool_result:
                             try:
                                 citation_sources = get_citation_source_from_tool_result(
                                     tool_name=tool_function_name,
